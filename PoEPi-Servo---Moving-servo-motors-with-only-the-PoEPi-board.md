@@ -21,8 +21,26 @@ servo.set_servo(17, 1000) #set the servo at zero degrees
 If we want to make development a bit easier we need to define some functions and pins before hand. These will need to be defined based on the design of the PoEPi board. All of the code below is written in reference to the design of this board. Some considerations and assumptions:
 * Servo pulse is 1000us to 2000us, covering 0 - 180 degrees
 * Servos are connected to pins 1,2,3,4 (see schematic)
+* Separate function used to calculate angle
 
 ```python
+from RPIO import PWM
+
+#define each pin the servos are attached to
+srv0 = 1
+srv1 = 3
+srv2 = 4
+srv3 = 5
+
+servo = PWM.Servo()
+
+# sets the servo by angle
+def set_angle(servo_obj, servo_num, angle):
+    pulse = round((2000/180) * angle, -1)
+    servo_obj.set_servo(servo_num, pulse)
+
+# set the angle of the servo to 78 degrees, or a pulse of 860us
+set_angle(servo, srv0, 78)
 ```
 
 
